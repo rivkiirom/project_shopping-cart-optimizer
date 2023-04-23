@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 
-const SignUp = () => {
+const SignUp = ({}) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -11,6 +11,10 @@ const SignUp = () => {
 
   return (
     <View style={styles.container}>
+      {/* <button title="Go to Jane's profile"
+       onClick = {() =>
+        navigation.navigate('LoginScreen')
+      }>test</button> */}
       <Text style={styles.title}>יצירת חשבון אישי</Text>
       <TextInput
         style={styles.input}
