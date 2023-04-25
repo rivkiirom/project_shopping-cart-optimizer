@@ -49,6 +49,7 @@ const App = () => {
       <Stack.Screen name="CityScreen" component={CityScreen} />
       <Stack.Screen name="ProductScreen" component={ProductScreen} />
       <Stack.Screen name="ShoppingCartScreen" component={ShoppingCartScreen} />
+      <Stack.Screen name="TableScreen" component={TableScreen} />
     </Stack.Navigator>
       {/* <Stack.Navigator> */}
         {/* <Stack.Screen name="Home" component={TableScreen} /> */}

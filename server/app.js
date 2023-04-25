@@ -14,8 +14,20 @@
 // });
 // console.log("hello");
 
-const arr = [{"id":1,"AA":11}, {"id":2,"BB":22}];
 
+
+// const mysql = require('mysql');
+
+// connection.connect(function(err) {
+//   if (err) {
+//     console.error('Error connecting to database: ' + err.stack);
+//     return;
+//   }
+
+//   console.log('Connected to database with ID ' + connection.threadId);
+// });
+
+const arr = [{"id":1,"AA":11}, {"id":2,"BB":22}];
 const express = require('express')
 const app = express()
 const port = 8000
