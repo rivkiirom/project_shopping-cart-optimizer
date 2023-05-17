@@ -1,17 +1,162 @@
-// import React, { useState } from 'react';
+// // import React, { useState, useRef } from 'react';
+// // import { View, Text, TextInput, Button } from 'react-native';
+// // import { createStackNavigator } from '@react-navigation/stack';
+
+// // const Stack = createStackNavigator();
+
+// // const ProductScreen = ({ navigation, route }) => {
+// //   const [products, setProducts] = useState([]);
+// //   const productInputRef = useRef(null);
+// //   const [product, setProduct] = useState("");
+// //   const addProduct = () => {
+// //     setProducts([...products, productInputRef.current.value]);
+// //     setProducts([...products, product])
+// //     productInputRef.current.clear();
+// //   }
+
+// //   return (
+// //     <View>
+// //       <Text>Enter Product:</Text>
+// //       <TextInput
+// //         placeholder="Enter Product"
+// //         onChangeText={(text) => setProduct(text)}
+// //         ref={productInputRef}
+// //       />
+// //       <Button
+// //         title="Add Product"
+// //         onPress={addProduct}
+// //       />
+// //       <Button
+// //         title="Go to Shopping Cart"
+// //         onPress={() => navigation.navigate('ShoppingCartScreen', { city: route.params.city, products })}
+// //       />
+// //     </View>
+// //   );
+// // };
+// // export default ProductScreen;
+
+
+
+// // import React, { useState, useRef } from 'react';
+// // import { View, Text, TextInput, Button } from 'react-native';
+// // import { createStackNavigator } from '@react-navigation/stack';
+
+// // const Stack = createStackNavigator();
+
+// // const ProductScreen = ({ navigation }) => {
+// //   const [products, setProducts] = useState([]);
+// //   const productInputRef = useRef(null);
+// //   const [product, setProduct] = useState("");
+// //   const [quantity, setQuantity] = useState("");
+// //   const [quantities, setQuantities] = useState([]);
+
+// //   const addProduct = () => {
+// //     setProducts([...products, product]);
+// //     setQuantities([...quantities, quantity]);
+// //     setProduct("");
+// //     productInputRef.current.clear();
+// //     setQuantity("");
+// //     productInputRef.current.clear();
+// //   }
+
+// //   return (
+// //     <View>
+// //       <Text>Enter Product:</Text>
+// //       <TextInput
+// //         placeholder="Enter Product"
+// //         onChangeText={(text) => setProduct(text)}
+// //         ref={productInputRef}
+// //       />
+// //       <Text>Enter Quantity:</Text>
+// //       <TextInput
+// //         placeholder="Enter Quantity"
+// //         onChangeText={(text) => setQuantity(text)}
+// //         ref={productInputRef}     
+// //      />
+// //       <Button
+// //         title="Add Product"
+// //         onPress={addProduct}
+// //       />
+// //       <Button
+// //         title="Go to Shopping Cart"
+// //         onPress={() => navigation.navigate('ShoppingCartScreen', { products: products, quantities: quantities })}
+// //       />
+// //     </View>
+// //   );
+// // };
+
+// // export default ProductScreen;
+// // import React, { useState, useRef } from 'react';
+// // import { View, Text, TextInput, Button } from 'react-native';
+// // import { createStackNavigator } from '@react-navigation/stack';
+
+// // const Stack = createStackNavigator();
+
+// // const ProductScreen = ({ navigation }) => {
+// //   const [products, setProducts] = useState([]);
+// //   const productInputRef = useRef(null);
+// //   const [product, setProduct] = useState("");
+// //   const [quantity, setQuantity] = useState("");
+// //   const [quantities, setQuantities] = useState([]);
+
+// //   const addProduct = () => {
+// //     setProducts([...products, product]);
+// //     setQuantities([...quantities, quantity]);
+// //     setProduct("");
+// //     setQuantity("");
+// //     productInputRef.current.clear();
+// //     productInputRef.current.clear();
+// //   }
+
+// //   return (
+// //     <View>
+// //       <Text>Enter Product:</Text>
+// //       <TextInput
+// //         placeholder="Enter Product"
+// //         onChangeText={(text) => setProduct(text)}
+// //         ref={productInputRef}
+// //         defaultValue=""
+// //       />
+// //       <Text>Enter Quantity:</Text>
+// //       <TextInput
+// //         placeholder="Enter Quantity"
+// //         onChangeText={(text) => setQuantity(text)}
+// //         ref={productInputRef}  
+// //         defaultValue=""   
+// //      />
+// //       <Button
+// //         title="Add Product"
+// //         onPress={addProduct}
+// //       />
+// //       <Button
+// //         title="Go to Shopping Cart"
+// //         onPress={() => navigation.navigate('ShoppingCartScreen', {city: route.params.city, products: products, quantities: quantities })}
+// //       />
+// //     </View>
+// //   );
+// // };
+
+// // export default ProductScreen;
+// import React, { useState, useRef } from 'react';
 // import { View, Text, TextInput, Button } from 'react-native';
 // import { createStackNavigator } from '@react-navigation/stack';
 
 // const Stack = createStackNavigator();
 
-// const ProductScreen = ({ navigation, route }) => {
+// const ProductScreen = ({route, navigation }) => {
 //   const [products, setProducts] = useState([]);
-//   const [product,setProduct] = useState("");
-//   const addProduct = () => {
-//       console.log(product)
-//     setProducts([...products, product])
-//       setProduct("");
+//   const productInputRef = useRef(null);
+//   const [product, setProduct] = useState("");
+//   const [quantity, setQuantity] = useState("");
+//   const [quantities, setQuantities] = useState([]);
 
+//   const addProduct = () => {
+//     setProducts([...products, product]);
+//     setQuantities([...quantities, quantity]);
+//     setProduct("");
+//     setQuantity("");
+//     productInputRef.current.clear();
+//     productInputRef.current.clear();
 //   }
 
 //   return (
@@ -19,21 +164,29 @@
 //       <Text>Enter Product:</Text>
 //       <TextInput
 //         placeholder="Enter Product"
-//         onChangeText={(text) => setProduct( text)}
+//         onChangeText={(text) => setProduct(text)}
+//         ref={productInputRef}
+//         defaultValue=""
 //       />
+//       <Text>Enter Quantity:</Text>
+//       <TextInput
+//         placeholder="Enter Quantity"
+//         onChangeText={(text) => setQuantity(text)}
+//         ref={productInputRef}  
+//         defaultValue=""   
+//      />
 //       <Button
 //         title="Add Product"
-//         //disabled={products.length === 0}
 //         onPress={addProduct}
 //       />
 //       <Button
 //         title="Go to Shopping Cart"
-//         //disabled={products.length === 0}
-//         onPress={() => navigation.navigate('ShoppingCartScreen', { city: route.params.city, products })}
+//         onPress={() => navigation.navigate('ShoppingCartScreen', { city: route.params.city, products: products, quantities: quantities })}
 //       />
 //     </View>
 //   );
 // };
+
 // export default ProductScreen;
 import React, { useState, useRef } from 'react';
 import { View, Text, TextInput, Button } from 'react-native';
@@ -41,13 +194,18 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 const Stack = createStackNavigator();
 
-const ProductScreen = ({ navigation, route }) => {
+const ProductScreen = ({ route,navigation }) => {
   const [products, setProducts] = useState([]);
   const productInputRef = useRef(null);
   const [product, setProduct] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [quantities, setQuantities] = useState([]);
+
   const addProduct = () => {
-    setProducts([...products, productInputRef.current.value]);
-    setProducts([...products, product])
+    setProducts([...products, product]);
+    setQuantities([...quantities, quantity]);
+    setProduct("");
+    setQuantity("");
     productInputRef.current.clear();
   }
 
@@ -58,16 +216,26 @@ const ProductScreen = ({ navigation, route }) => {
         placeholder="Enter Product"
         onChangeText={(text) => setProduct(text)}
         ref={productInputRef}
+        value={product}
       />
+      <Text>Enter Quantity:</Text>
+      <TextInput
+        placeholder="Enter Quantity"
+        onChangeText={(text) => setQuantity(text)}
+        ref={productInputRef}
+        value={quantity}
+     />
       <Button
         title="Add Product"
         onPress={addProduct}
       />
       <Button
         title="Go to Shopping Cart"
-        onPress={() => navigation.navigate('ShoppingCartScreen', { city: route.params.city, products })}
-      />
+         onPress={() => navigation.navigate('ShoppingCartScreen', { city: route.params.city, products: products, quantities: quantities })}
+/>
     </View>
   );
 };
+
 export default ProductScreen;
+

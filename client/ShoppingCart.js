@@ -1,53 +1,40 @@
-// import React, { useState } from 'react';
-// import { View, Text, TextInput, Button } from 'react-native';
-// import { createStackNavigator } from '@react-navigation/stack';
-
-// const Stack = createStackNavigator();
-
-// const ShoppingCartScreen = ({ route,navigation }) => {
-//   const { city, products } = route.params;
-
-//   return (
-//   <View>
-//     {items.map((products, index) => (
-//       <View key={index} style={{ flexDirection: 'row', alignItems: 'center' }}>
-//         <Text>{products}</Text>
-//         <TouchableOpacity onPress={() => handleRemoveItem(index)}>
-//           <Text style={{ color: 'red', marginLeft: 10 }}>מחק</Text>
-//         </TouchableOpacity>
-//       </View>
-//     ))}
-    
-
-
-    
-//       <Text>City: {city}</Text>
-//       <Text>Shopping Cart:</Text>
-//       {products.map((product, index) => (
-//         <Text key={index}>{product}</Text>
-//       ))}
-      
-//        <Button
-//         title="Check"
-//         onPress={() => navigation.navigate('TableScreen')}
-//       />
-//     </View>
-//   );
-// };
-// export default ShoppingCartScreen;
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Button } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { basicUrl } from './config';
+const {getData, addItem} = require('./service');
 
 const Stack = createStackNavigator();
 
 const ShoppingCartScreen = ({ route, navigation }) => {
+
   const [products, setProducts] = useState(route.params.products);
+  const [quantities, setQuantities] = useState(route.params.quantities);
+
+  const handleSignup = async () => {
+  
+    const shoppingCartdata = {
+      city: route.params.city,
+      products: products.map((product, index) => ({
+        name: product,
+        quantity: quantities[index],
+      })),
+    };
+    console.log("userdata", shoppingCartdata)
+    // כאן יכול להיות קוד לשליחת המידע לשרת ועיבודו
+    // getData(url);
+  addItem(basicUrl+'shoppingCart/', shoppingCartdata)
+  .then(data => console.log("data", data.data))
+  .catch(err => console.log("err", err))
+  };
 
   const handleRemoveProduct = (index) => {
     const newProducts = [...products];
+    const newQuantities = [...quantities];
     newProducts.splice(index, 1);
+    newQuantities.splice(index, 1);
     setProducts(newProducts);
+    setQuantities(newQuantities);
   };
 
   return (
@@ -57,6 +44,7 @@ const ShoppingCartScreen = ({ route, navigation }) => {
       {products.map((product, index) => (
         <View key={index} style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Text>{product}</Text>
+          <Text style={{ marginLeft: 10 }}>{quantities[index]}</Text>
           <TouchableOpacity onPress={() => handleRemoveProduct(index)}>
             <Text style={{ color: 'red', marginLeft: 10 }}>Remove</Text>
           </TouchableOpacity>
@@ -65,7 +53,9 @@ const ShoppingCartScreen = ({ route, navigation }) => {
       <Button
         title="Check"
         onPress={() => navigation.navigate('TableScreen')}
-      />
+      />  
+          <Button title="Sign Up" onPress={handleSignup} />
+
     </View>
   );
 };

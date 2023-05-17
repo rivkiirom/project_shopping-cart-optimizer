@@ -26,20 +26,50 @@
 
 //   console.log('Connected to database with ID ' + connection.threadId);
 // });
+const express = require('express');
+const connectDB = require('./config/db');
+const userRouter = require('./Routers/userRouter');
+const shoppingCartRouter = require('./Routers/shoppingCartRouter');
+const networkRouter = require('./Routers/NetworkRouter');
+const shopRouter = require('./Routers/shopRouter');
+const shop1Router = require('./Routers/shop1Router');
+const shop2Router = require('./Routers/shop2Router');
+const ProductSearch = require('./Routers/ProductSearch');
+const track = require('./Routers/trackRouter');
+const a = require('./Routers/AlgoritemRouter');
+// const scraper = require('./scraper');
+const cors = require('cors')
+const port = 8000;
 
-const arr = [{"id":1,"AA":11}, {"id":2,"BB":22}];
-const express = require('express')
-const app = express()
-const port = 8000
+const app = express();
+//console.log(88)
+//to get JSON in the request body
+app.use(express.json());
+connectDB();
+app.use(cors())
+app.use('/a', a);
+app.use('/track', track);
+app.use('/ProductSearch', ProductSearch);
+app.use('/shoppingCart', shoppingCartRouter);
+app.use('/shop2', shop2Router);
+app.use('/shop11', shop1Router);
+// app.use('/shop13', shop1Router);
+app.use('/shop', shopRouter);
+app.use('/Network', networkRouter);
+app.use('/users', userRouter);
 
-app.get('/', (req, res) => {
-  res.json(arr)
-})
-app.get('/:id', (req, res) => {
-  const user=arr.find(x=>x.id == req.id)
-  res.json(arr)
-})
+app.listen(port);
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+
+
+// app.get('/', (req, res) => {
+//   res.json(arr)
+// })
+// app.get('/:id', (req, res) => {
+//   const user=arr.find(x=>x.id == req.id)
+//   res.json(arr)
+// })
+
+// app.listen(port, () => {
+//   console.log(`Example app listening on port ${port}`)
+// })

@@ -1,32 +1,267 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import MapView from 'react-native-maps';
+// import React, { useState, useEffect } from 'react';
+// import { StyleSheet, View, Text, Button } from 'react-native';
+// import { GoogleMap, useJsApiLoader, Marker, withScriptjs, withGoogleMap } from '@react-google-maps/api';
+// import GooglePlacesAutocomplete from 'react-google-places-autocomplete';
 
-export default class MapScreen extends React.Component {
-  render() {
-    return (
-      <View style={styles.container}>
-        <MapView
-          style={styles.map}
-          region={{
-            latitude: 37.78825,
-            longitude: -122.4324,
-            latitudeDelta: 0.0922,
-            longitudeDelta: 0.0421,
-          }}
-        />
-      </View>
-    );
-  }
-}
+// const containerStyle = {
+//   width: '100%',
+//   height: 400,
+// };
+
+// const MyGoogleMap = (props) => {
+//   const [value, setValue] = useState(null);
+//   const [city, setCity] = useState("");
+//   const [center, setCenter] = useState({
+//     lat: -3.745,
+//     lng: -38.523
+//   });
+
+//   useEffect(() => {
+//     console.log(center);
+//   }, [center]);
+
+//   const [status, setStatus] = useState(null);
+
+//   const { isLoaded } = useJsApiLoader({
+//     id: 'google-map-script',
+//     googleMapsApiKey: "AIzaSyCJ1LaadHpBJNczWU3ChNBpzSLOSmaVB9M"
+//   });
+
+//   const [map, setMap] = React.useState(null)
+
+//   const onLoad = React.useCallback(function callback(map) {
+//     const bounds = new window.google.maps.LatLngBounds(center);
+//     map.fitBounds(bounds);
+//     setMap(map)
+//   }, [])
+
+//   const onUnmount = React.useCallback(function callback(map) {
+//     setMap(null)
+//   }, [])
+
+//   const getLocation = () => {
+//     if (!navigator.geolocation) {
+//       setStatus('Geolocation is not supported by your browser');
+//     } else {
+//       setStatus('Locating...');
+//       navigator.geolocation.getCurrentPosition((position) => {
+//         setStatus(null);
+//         setCenter({
+//           lat: position.coords.latitude,
+//           lng: position.coords.longitude
+//         });
+//         console.log(center);
+//       }, () => {
+//         setStatus('Unable to retrieve your location');
+//       });
+//     }
+//   }
+
+//   const search = () => {
+//     debugger;
+//     console.log(center);
+//     setCenter(value);
+//     console.log(center);
+//   }
+
+//   return (
+//     <View Style={Styles.container}>
+//       <Button title="Get Location" onPress={getLocation} />
+//       <Button title="search" onPress={search} />
+//       <Text>הכנס עיר:</Text>
+//       <GooglePlacesAutocomplete
+//         apiKey="AIzaSyCJ1LaadHpBJNczWU3ChNBpzSLOSmaVB9M"
+//         selectProps={{
+//           value,
+//           onChange: setValue,
+//         }}
+//       />
+//       {isLoaded ? (
+//         <GoogleMap
+//           mapContainerStyle={containerStyle}
+//           center={center}
+//            zoom={12}
+//           onLoad={onLoad}
+//           onUnmount={onUnmount}
+//         >
+//           <>
+//           </>
+
+//         </GoogleMap>
+//       ) : (
+//         <GooglePlacesAutocomplete
+//           apiKey="AIzaSyCJ1LaadHpBJNczWU3ChNBpzSLOSmaVB9M"
+//           selectProps={{
+//             value,
+//             onChange: setValue,
+//           }}
+//         />
+//       )}
+//     </View>
+//   )
+// }
+
+// const Styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//   },
+//   text: {
+//     fontSize: 300,
+//     margin: 10,
+//   },
+// });
+
+// export default MyGoogleMap;
+
+import React, { useState, useEffect } from 'react';
+import { StyleSheet, View, Text, Button } from 'react-native';
+import { GoogleMap, useJsApiLoader, Marker, Data } from '@react-google-maps/api';
+import {getAll} from './service';
+import { endPoint } from './config';
 
 const styles = StyleSheet.create({
-  container: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-  },
-  map: {
-    ...StyleSheet.absoluteFillObject,
-  },
-});
+    container: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    mapContainer: {
+      width: '100%',
+      height: '100%',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    mapView: {
+      width: '100%',
+      height: '80%',
+      marginTop: 20,
+    },
+  });
+  
+function GoogleMaps() {
+  const containerStyle = {
+    width: '70%',
+    height: 600,
+  };
+   const [markers, setMarkers] = useState();
+  
+//המיקום הראשוני
+    const [center, setCenter] = useState({ lat: 31.783473514693445, lng: 34.65195130527602 });
+    const [status, setStatus] = useState(null);
+    const [map, setMap] = useState(null);
+   
+  
+    const { isLoaded } = useJsApiLoader({
+      id: 'google-map-script',
+      googleMapsApiKey: 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw',
+    });
+    useEffect(() => {
+      const initSensor = async () => {
+        const {data:initialMarkers} = await getAll(endPoint+'sensor');
+        console.log("marks", initialMarkers)
+        setMarkers(initialMarkers);
+        console.log("marks",markers);
+
+      }
+      initSensor();
+
+      if (map) {
+        const bounds = new window.google.maps.LatLngBounds(center);
+        map.fitBounds(bounds);
+      }
+    
+      return () => {
+        
+      }
+    }, [map, center])
+    // useEffect(async() => {
+    //   const initialMarkers = await getAll(endPoint+'sensor');
+    //   setMarkers(initialMarkers);
+    //   console.log("marks",markers);
+
+    //   if (map) {
+    //     const bounds = new window.google.maps.LatLngBounds(center);
+    //     map.fitBounds(bounds);
+    //   }
+    // }, [map, center]);
+  
+    const getLocation = () => {
+      if (!navigator.geolocation) {
+        setStatus('Geolocation is not supported by your browser');
+      } else {
+        setStatus('Locating...');
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            setStatus(null);
+            setCenter({
+              lat: position.coords.latitude,
+              lng: position.coords.longitude,
+            });
+          },
+          () => {
+            setStatus('Unable to retrieve your location');
+          }
+        );
+      }
+    };
+  
+    const onMapLoad = (map) => {
+      setMap(map);
+    };
+  
+    const onMapUnmount = () => {
+      setMap(null);
+    };
+  
+    const onMapClick = (event) => {
+      const newMarkers = [...markers];
+      newMarkers.push({
+        position: {
+          lat: event.latLng.lat(),
+          lng: event.latLng.lng(),
+        },
+        key: Date.now(),
+        icon: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+      });
+      console.log("lat="+event.latLng.lat()+"lng="+event.latLng.lng());
+      setMarkers(newMarkers);
+    };
+  return (
+    <div>
+       <View style={styles.container}>
+      <View style={styles.mapContainer}>
+        <Button title="Get Location" onPress={getLocation} />
+        <View style={styles.mapView}>
+          {isLoaded ? (
+            <GoogleMap
+              mapContainerStyle={containerStyle}
+              center={center}
+              zoom={12}
+              onLoad={onMapLoad}
+              onUnmount={onMapUnmount}
+              onClick={onMapClick}
+            >
+              {markers.map((marker) => (
+                <Marker
+                  key={marker.key}
+                  position={marker.position}
+                  icon={{
+                    url: marker.icon,
+                    scaledSize: new window.google.maps.Size(30, 30),
+                  }}
+                />
+              ))}
+            </GoogleMap>
+          ) : (
+            <Text>Loading...</Text>
+          )}
+        </View>
+      </View>
+    </View>
+    </div>
+  );
+
+}
+export default GoogleMaps;
