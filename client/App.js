@@ -55,6 +55,7 @@ import ProductScreen from './Product';
 import ShoppingCartScreen from './ShoppingCart';
 import TableScreen from './Table';
 import MapWithMarkers from './Z';
+import HomeScreen from './IMG'
 // import Try from './Try'
 const Stack = createStackNavigator();
 // const shoppingCenters = [
@@ -74,15 +75,36 @@ const App = () => {
     // <MapWithMarkers places={shoppingCenters} />
 
     <NavigationContainer>
-        <Stack.Navigator initialRouteName="CityScreen">
-      <Stack.Screen name="CityScreen" component={CityScreen} />
-      <Stack.Screen name="ProductScreen" component={ProductScreen} />
-      <Stack.Screen name="ShoppingCartScreen" component={ShoppingCartScreen} />
-      <Stack.Screen name="TableScreen" component={TableScreen} />
-      <Stack.Screen name="MapWithMarkers" component={MapWithMarkers} />
-      {/* <Stack.Screen name="Try" component={Try} /> */}
-    </Stack.Navigator>
-       </NavigationContainer>
+      <Stack.Navigator initialRouteName="CityScreen">
+        {/* <Stack.Screen name="HomeScreen" component={HomeScreen} /> */}
+        <Stack.Screen name="CityScreen" component={CityScreen} />
+        <Stack.Screen name="ProductScreen" component={ProductScreen} />
+        <Stack.Screen name="ShoppingCartScreen" component={ShoppingCartScreen} />
+        <Stack.Screen name="TableScreen" component={TableScreen} />
+        {/* <Stack.Screen name="MapWithMarkers" component={MapWithMarkers} /> */}
+        {/* <Stack.Screen name="Try" component={Try} /> */}
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 };
 export default App;
+// import MapWithDirections from './Rezult';
+
+// const App = () => {
+//   const origin = { latitude: 37.78825, longitude: -122.4324 }; // מיקום התחלתי
+//   const destination = { latitude: 37.3352, longitude: -122.0096 }; // מיקום יעד
+
+//   return (
+//     <View style={styles.container}>
+//       <MapWithDirections origin={origin} destination={destination} />
+//     </View>
+//   );
+// };
+
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//   },
+// });
+
+// export default App;

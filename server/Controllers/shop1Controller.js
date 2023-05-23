@@ -1,7 +1,7 @@
 const cheerio = require('cheerio');
 const request = require('request');
 const shop1 = require('../Models/shop1Model');
-
+//פונקציה שמקבלת קישור לרשת מסוימת ומכניסה לתוך הדאטה את הטבלה של הנתונים ואת הקישור לדף שממנו יורד המחירים
 const getShop1 = (url) => {
     request(url, (error, response, html) => {
         if (!error && response.statusCode == 200) {
@@ -31,12 +31,12 @@ const getShop1 = (url) => {
                 }
             });
 
-            console.log(data);
+            // console.log('data',data);
 
             // Insert data to MongoDB
             shop1.create(data)
                  .then(result => {
-                    console.log('Data saved to shop:', result);
+                    // console.log('Data saved to shop:', result);
                 })
                 .catch(err => {
                     console.error(err);
@@ -44,6 +44,66 @@ const getShop1 = (url) => {
         }
     });
 };
+//פונקציה להורדת קובץ
+// const aa = ()=>{
+//     //נתיב החסד	
+//       const fileUrl = 'http://141.226.222.202/prices/Price7290058160839-004-202305171003.gz';
+      
+//       request.get(fileUrl, (err, res, body) => {
+//         if (err) {
+//           console.error(err);
+//           return;
+//         }
+      
+//         // Set the file path and name
+//         const filePath = './Downloads/file5.xml';
+      
+//         // Save the file to disk
+//         fs.writeFile(filePath, body, (err) => {
+//           if (err) {
+//             console.error(err);
+//             return;
+//           }
+//           console.log(`File saved to ${filePath}`);
+//         });
+//       });
+// };
+const zlib = require('zlib');
+const fs = require('fs');
+
+const aa = () => {
+  // The path of grace
+  const fileUrl = 'http://141.226.222.202/prices/Price7290058160839-004-202305171003.gz';
+
+  request.get(fileUrl, (err, res, body) => {
+    if (err) {
+      console.error(err);
+      return;
+    }
+
+    // Set the file path and name
+    const filePath = './Downloads/Price7290058160839-004-202305171003.zg';
+
+    // Extract the gz file
+    zlib.gunzip(body, (err, result) => {
+      if (err) {
+        console.error(err);
+        return;
+      }
+
+      // Save the extracted file to disk
+      fs.writeFile(filePath, result, (err) => {
+        if (err) {
+          console.error(err);
+          return;
+        }
+        console.log(`File saved to ${filePath}`);
+      });
+    });
+  });
+};
+  aa()
 module.exports = {
-getShop1
+getShop1,
+aa
 };

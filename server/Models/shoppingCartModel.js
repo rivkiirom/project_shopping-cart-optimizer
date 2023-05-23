@@ -2,7 +2,8 @@ const mongoose = require('mongoose');
 
 const ShoppingCartSchema = mongoose.Schema(
     {
-        city: { type: String, required: true },
+        location: { type: String, required: true },
+        distance: { type: String, required: true },
         products: [
             {
                 name: { type: String, required: true },
@@ -13,5 +14,5 @@ const ShoppingCartSchema = mongoose.Schema(
     { versionKey: false }
 );
 
-const ShoppingCart = mongoose.model('ShoppingCart', ShoppingCartSchema, 'ShoppingCart');
+const ShoppingCart = mongoose.model('shoppingCart', ShoppingCartSchema, 'ShoppingCart');
 module.exports = ShoppingCart;

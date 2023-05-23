@@ -217,31 +217,7 @@ const puppeteer = require('puppeteer');
 //   }
 // }
 // downloadHTML('http://pricesprodpublic.blob.core.windows.net/pricefull/PriceFull7290027600007-001-202305100300.gz?sv=2014-02-14&sr=b&sig=kM%2F1JNTdYdvWz1cBl0WRZswpeM4nS%2FL6VHE%2BMzy54iA%3D&se=2023-05-10T21%3A22%3A25Z&sp=r/','PriceFull7290027600007-001-202305100300')
-const aa = ()=>{
-    const fileUrl = 'http://prices.super-pharm.co.il/home/getlink/cebffdfbb417333526b14204c245a011/';
-    
-    request.get(fileUrl, (err, res, body) => {
-      if (err) {
-        console.error(err);
-        return;
-      }
-    
-      // Set the file path and name
-      const filePath = './Downloads/file5.html';
-    
-      // Save the file to disk
-      fs.writeFile(filePath, body, (err) => {
-        if (err) {
-          console.error(err);
-          return;
-        }
-        console.log(`File saved to ${filePath}`);
-      });
-    });
 
-    
-}
-aa()
 // const axios = require('axios');
 // const fs = require('fs');
 // function downloadFile(filename) {

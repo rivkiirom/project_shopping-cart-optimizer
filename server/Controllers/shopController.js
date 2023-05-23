@@ -75,36 +75,36 @@ const fs = require('fs');
 //  downloadFile('Promo7290661400001-056-202305101537-001.xml.gz')
 
 
-const url = 'https://www.kingstore.co.il/Food_Law/Main.aspx';
+// const url = 'https://www.kingstore.co.il/Food_Law/Main.aspx';
 
-request(url, (error, response, html) => {
-  if (!error && response.statusCode === 200) {
-    const $ = cheerio.load(html);
-    const downloadLink = $('button[onclick^="Download"]');
-    console.log('AAAAAAAAAAAAAAAAAAAAAAA downloadLink:', downloadLink);
-    if (downloadLink.length > 0) {
-      const fileUrl = 'https://www.kingstore.co.il/Food_Law/' + downloadLink.attr('onclick').match(/Download\('(.+)'\)/)[1];
-      console.log(' BBBBBBBBBBBBBBBBBBB fileUrl:', fileUrl);
+// request(url, (error, response, html) => {
+//   if (!error && response.statusCode === 200) {
+//     const $ = cheerio.load(html);
+//     const downloadLink = $('button[onclick^="Download"]');
+//     console.log('AAAAAAAAAAAAAAAAAAAAAAA downloadLink:', downloadLink);
+//     if (downloadLink.length > 0) {
+//       const fileUrl = 'https://www.kingstore.co.il/Food_Law/' + downloadLink.attr('onclick').match(/Download\('(.+)'\)/)[1];
+//       console.log(' BBBBBBBBBBBBBBBBBBB fileUrl:', fileUrl);
 
-      http.get(fileUrl, (res) => {
-        const fileName = res.headers['content-disposition'].match(/filename="(.+)"/)[1];
-        const fileStream = fs.createWriteStream(fileName);
+//       http.get(fileUrl, (res) => {
+//         const fileName = res.headers['content-disposition'].match(/filename="(.+)"/)[1];
+//         const fileStream = fs.createWriteStream(fileName);
 
-        res.pipe(fileStream);
+//         res.pipe(fileStream);
 
-        fileStream.on('finish', () => {
-          console.log(`CCCCCCCCCCCCCCCCC File ${fileName} downloaded successfully.`);
-        });
-      }).on('error', (err) => {
-        console.error(`Error downloading file: ${err.message}`);
-      });
-    } else {
-      console.error('Could not find download link on page.');
-    }
-  } else {
-    console.error(`Error loading page: ${error}`);
-  }
-});
+//         fileStream.on('finish', () => {
+//           console.log(`CCCCCCCCCCCCCCCCC File ${fileName} downloaded successfully.`);
+//         });
+//       }).on('error', (err) => {
+//         console.error(`Error downloading file: ${err.message}`);
+//       });
+//     } else {
+//       console.error('Could not find download link on page.');
+//     }
+//   } else {
+//     console.error(`Error loading page: ${error}`);
+//   }
+// });
 // const url = 'https://www.kingstore.co.il/Food_Law/Main.aspx';
 
 // request(url, (error, response, html) => {
@@ -161,7 +161,7 @@ request(url, (error, response, html) => {
 //   .catch(error => {
 //     console.error(error.message);
 //   });
-
+//פונקציה שמורידה ומצרפת את תחילת קישור הדף
 // function downloadFile(filename) {
 //   const url = `https://maayan2000.binaprojects.com/Main.aspx/${filename}`;
 //   axios({
@@ -377,7 +377,7 @@ const aa = ()=>{
     }
   
     // Set the file path and name
-    const filePath = './Downloads/file3.zg';
+    const filePath = './Downloads/file3.gz';
   
     // Save the file to disk
     fs.writeFile(filePath, body, (err) => {
@@ -391,7 +391,6 @@ const aa = ()=>{
   });
   
 }
-
 //פונקציה שלוקחת מחירים מהקישור של החנות בראשונה
 // const url = 'https://www.kingstore.co.il/Food_Law/Main.aspx';
 // const puppeteer = require('puppeteer');
@@ -455,6 +454,7 @@ const aa = ()=>{
 //   await browser.close();
 // })();
 // Try()
+//פונקציה שיקרה רק  3 פעמים ביום
 // Run the Try function every day at 9:00, 14:00, and 19:00
 // cron.schedule('0 9,14,19 * * *', () => {
 //   Try();

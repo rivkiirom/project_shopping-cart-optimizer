@@ -14,7 +14,9 @@ const ShoppingCartScreen = ({ route, navigation }) => {
   const handleSignup = async () => {
   
     const shoppingCartdata = {
-      city: route.params.city,
+      //לסדר פה את המיקום והטווח
+     location: route.params.location, 
+     distance: route.params.distance, 
       products: products.map((product, index) => ({
         name: product,
         quantity: quantities[index],
@@ -23,7 +25,7 @@ const ShoppingCartScreen = ({ route, navigation }) => {
     console.log("userdata", shoppingCartdata)
     // כאן יכול להיות קוד לשליחת המידע לשרת ועיבודו
     // getData(url);
-  addItem(basicUrl+'shoppingCart/', shoppingCartdata)
+  addItem(basicUrl+'branches/', shoppingCartdata)
   .then(data => console.log("data", data.data))
   .catch(err => console.log("err", err))
   };
@@ -39,7 +41,7 @@ const ShoppingCartScreen = ({ route, navigation }) => {
 
   return (
     <View>
-      <Text>City: {route.params.city}</Text>
+      <Text>City: {route.params.location}</Text>
       <Text>Shopping Cart:</Text>
       {products.map((product, index) => (
         <View key={index} style={{ flexDirection: 'row', alignItems: 'center' }}>

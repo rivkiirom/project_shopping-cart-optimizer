@@ -231,11 +231,10 @@ const ProductScreen = ({ route,navigation }) => {
       />
       <Button
         title="Go to Shopping Cart"
-         onPress={() => navigation.navigate('ShoppingCartScreen', { city: route.params.city, products: products, quantities: quantities })}
+         onPress={() =>  navigation.navigate('ShoppingCartScreen', { location: route.params.location, distance: route.params.distance, products: products, quantities: quantities })}
 />
     </View>
   );
 };
 
 export default ProductScreen;
-

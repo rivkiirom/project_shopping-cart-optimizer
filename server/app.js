@@ -37,6 +37,7 @@ const shop2Router = require('./Routers/shop2Router');
 const ProductSearch = require('./Routers/ProductSearch');
 const track = require('./Routers/trackRouter');
 const a = require('./Routers/AlgoritemRouter');
+const branches = require('./Routers/branchesRouter')
 // const scraper = require('./scraper');
 const cors = require('cors')
 const port = 8000;
@@ -47,7 +48,7 @@ const app = express();
 app.use(express.json());
 connectDB();
 app.use(cors())
-app.use('/a', a);
+app.use('/branches', branches);
 app.use('/track', track);
 app.use('/ProductSearch', ProductSearch);
 app.use('/shoppingCart', shoppingCartRouter);

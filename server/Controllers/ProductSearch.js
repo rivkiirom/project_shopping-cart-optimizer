@@ -25,7 +25,7 @@ xml2js.parseString(xml, (err, result) => {
     };
   });
   ProductSearch.create(filteredItems)
-  console.log(filteredItems);
+  // console.log(filteredItems);
 });
 }
 module.exports = {
