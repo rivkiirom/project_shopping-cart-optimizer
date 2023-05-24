@@ -1,53 +1,5 @@
-// import React from 'react';
-// import { NavigationContainer } from '@react-navigation/native';
-// import { createStackNavigator } from '@react-navigation/stack';
-// // import ShoppingCartForm from './ShoppingBasket';
-// // import CityScreen from './City';
-// // import ProductScreen from './Product';
-// // import ShoppingCartScreen from './ShoppingCart';
-// // import TableScreen from './Table';
-// //  import { View } from 'react-native/types';
-
-// // const Stack = createStackNavigator();
-
-// const App = () => {
-//   return (
-
-//     <View>
-// <Text>hhjkhfgfhgfffffffffffffffffff</Text>
-//     </View>
-//     // <NavigationContainer>
-//     //     <Stack.Navigator initialRouteName="CityScreen">
-//     //   <Stack.Screen name="CityScreen" component={CityScreen} />
-//       // {/* <Stack.Screen name="ProductScreen" component={ProductScreen} /> */}
-//       // {/* <Stack.Screen name="ShoppingCartScreen" component={ShoppingCartScreen} /> */}
-//       // {/* <Stack.Screen name="TableScreen" component={TableScreen} /> */}
-//     // </Stack.Navigator>
-//     // </NavigationContainer>
-//   );
-// };  
-// export default App;
-// import { StatusBar } from 'expo-status-bar';
-// import { StyleSheet, Text, View } from 'react-native';
-
-// export default function App() {
-//   return (
-//     <View style={styles.container}>
-//       <Text>Open up App.js to start working on your app!</Text>
-//       <StatusBar style="auto" />
-//     </View>
-//   );
-// }
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: '#fff',
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//   },
-// });
 import React from 'react';
+import { Image, Text, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import CityScreen from './City';
@@ -73,13 +25,51 @@ const Stack = createStackNavigator();
 const App = () => {
   return (
     // <MapWithMarkers places={shoppingCenters} />
-
     <NavigationContainer>
       <Stack.Navigator initialRouteName="CityScreen">
-        {/* <Stack.Screen name="HomeScreen" component={HomeScreen} /> */}
-        <Stack.Screen name="CityScreen" component={CityScreen} />
-        <Stack.Screen name="ProductScreen" component={ProductScreen} />
-        <Stack.Screen name="ShoppingCartScreen" component={ShoppingCartScreen} />
+        <Stack.Screen name="CityScreen" component={CityScreen}
+          
+          options={{
+            headerRight: () => (
+              <Image
+                source={require('./img.png')}
+                style={{ width: 100, height: 50, marginRight: 10 }}
+              />
+            ),
+            headerTitle: () => (
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold' }}>City Screen</Text>
+              </View>
+            ),
+          }} />
+        <Stack.Screen name="ProductScreen" component={ProductScreen} 
+             options={{
+              headerRight: () => (
+                <Image
+                  source={require('./img.png')}
+                  style={{ width: 100, height: 50, marginRight: 10 }}
+                />
+              ),
+              headerTitle: () => (
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Text style={{ fontSize: 18, fontWeight: 'bold' }}>Product Screen</Text>
+                </View>
+              ),
+            }} />
+        <Stack.Screen name="ShoppingCartScreen" component={ShoppingCartScreen}
+              options={{
+                headerRight: () => (
+                  <Image
+                    source={require('./img.png')}
+                    style={{ width: 100, height: 50, marginRight: 10 }}
+                  />
+                ),
+                headerTitle: () => (
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold' }}>ShoppingCart Screen</Text>
+                  </View>
+                ),
+              }}/>
         <Stack.Screen name="TableScreen" component={TableScreen} />
         {/* <Stack.Screen name="MapWithMarkers" component={MapWithMarkers} /> */}
         {/* <Stack.Screen name="Try" component={Try} /> */}

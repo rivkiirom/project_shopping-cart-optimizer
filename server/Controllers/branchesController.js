@@ -67,11 +67,11 @@ function isProductAvailable(product, store) {
 //חניות ברדיו המוגדר פונקציה שמכניסה לתוך מערך רק את ה
 function StoreInRange(address, range) {
     const StoreList = [];
-    const branches = Branches.find();
+    // const branches = Branches.find();
     // console.log(branches);
     //const branch = Branches.findOne({}); // נשמתש בפונקציה findOne כדי לקבל את רשת המוצרים 
     //עבור כל רשת את כל הסניפים שלה
-    branches.branchSchema.forEach((branch) => {
+    Branches.branchSchema.forEach((branch) => {
         // בדיקה אם החנות נמצאת בטווח המתאים
         const distance = calculateDistance(address, branch.coordinates)
         if (distance <= range) {
@@ -111,7 +111,6 @@ function sumInitialPurchase() {
     }
 }
 
-
 // פונקציה לספירת כמות המוצרים בכל עמודה (חנות)
 
 // פונקציה למציאת החנות עם המעט מוצרים
@@ -121,6 +120,7 @@ function sumInitialPurchase() {
 // פונקציה המחשבת משקל העלות עם משקל המרחק
 
 // פונקציה הראשית למימוש הפעולות המבוקשות
+
 module.exports = {
     addShoppingCart
 };
