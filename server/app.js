@@ -29,13 +29,13 @@
 const express = require('express');
 const connectDB = require('./config/db');
 const userRouter = require('./Routers/userRouter');
-const shoppingCartRouter = require('./Routers/shoppingCartRouter');
+// const shoppingCartRouter = require('./Routers/shoppingCartRouter');
 const networkRouter = require('./Routers/NetworkRouter');
-const shopRouter = require('./Routers/shopRouter');
+// const shopRouter = require('./Routers/shopRouter');
 const shop1Router = require('./Routers/shop1Router');
-const shop2Router = require('./Routers/shop2Router');
+// const shop2Router = require('./Routers/shop2Router');
 const ProductSearch = require('./Routers/ProductSearch');
-const track = require('./Routers/trackRouter');
+// const track = require('./Routers/trackRouter');
 const a = require('./Routers/AlgoritemRouter');
 const branches = require('./Routers/branchesRouter')
 // const scraper = require('./scraper');
@@ -49,13 +49,13 @@ app.use(express.json());
 connectDB();
 app.use(cors())
 app.use('/branches', branches);
-app.use('/track', track);
+// app.use('/track', track);
 app.use('/ProductSearch', ProductSearch);
-app.use('/shoppingCart', shoppingCartRouter);
-app.use('/shop2', shop2Router);
+// app.use('/shoppingCart', shoppingCartRouter);
+// app.use('/shop2', shop2Router);
 app.use('/shop11', shop1Router);
 // app.use('/shop13', shop1Router);
-app.use('/shop', shopRouter);
+// app.use('/shop', shopRouter);
 app.use('/Network', networkRouter);
 app.use('/users', userRouter);
 

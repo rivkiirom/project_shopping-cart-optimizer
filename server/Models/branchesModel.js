@@ -24,4 +24,4 @@ const networkSchema = new mongoose.Schema({
  );
 
 const Branches = mongoose.model('branches', networkSchema,'Branches');
-return Branches;
+module.exports = Branches;

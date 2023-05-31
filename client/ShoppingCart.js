@@ -64,6 +64,7 @@
 
 // export default ShoppingCartScreen;
 
+
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Button, StyleSheet } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -76,17 +77,18 @@ const ShoppingCartScreen = ({ route, navigation }) => {
 
   const [products, setProducts] = useState(route.params.products);
   const [quantities, setQuantities] = useState(route.params.quantities);
+  const [priority, setPriority] = useState(1);
 
   const handleSignup = async () => {
 
     const shoppingCartdata = {
-      //Set the position and range here
       location: route.params.location,
       distance: route.params.distance,
       products: products.map((product, index) => ({
         name: product,
         quantity: quantities[index],
       })),
+      priority: priority,
     };
     console.log("userdata", shoppingCartdata)
     // Here can be code to send the information to the server and process it
@@ -104,6 +106,15 @@ const ShoppingCartScreen = ({ route, navigation }) => {
     setProducts(newProducts);
     setQuantities(newQuantities);
   };
+
+  const handlePriorityCheap = () => {
+    setPriority(1);
+  };
+
+  const handlePriorityShort = () => {
+    setPriority(2);
+  };
+
   const burgundy = 'rgb(200, 0, 30)';
   return (
     <View style={styles.container}>
@@ -118,9 +129,19 @@ const ShoppingCartScreen = ({ route, navigation }) => {
           </TouchableOpacity>
         </View>
       ))}
+      <View style={styles.preferenceContainer}>
+        <Text style={styles.preferenceText}>Select your preference:</Text>
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity style={[styles.preferenceButton, priority === 1 ? styles.preferenceButtonSelected : null]} onPress={handlePriorityCheap}>
+            <Text style={[styles.preferenceButtonText, priority === 1 ? styles.preferenceButtonTextSelected : null]}>Cheap</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={[styles.preferenceButton, priority === 2 ? styles.preferenceButtonSelected : null]} onPress={handlePriorityShort}>
+            <Text style={[styles.preferenceButtonText, priority === 2 ? styles.preferenceButtonTextSelected : null]}>Short Distance</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
       <View style={styles.buttonContainer}>
-        {/* <Button title="Check" onPress={() => navigation.navigate('TableScreen')} color={burgundy} /> */}
-        <Button title="Sign Up" onPress={handleSignup}  color={burgundy} />
+        <Button title="Sending" onPress={handleSignup}  color={burgundy} />
       </View>
     </View>
   );
@@ -149,10 +170,41 @@ const styles = StyleSheet.create({
     color: 'red',
     marginLeft: 10,
   },
-  buttonContainer: {
+  preferenceContainer: {
     alignItems: 'center',
     marginTop: 20,
     width: '80%',
+  },
+  preferenceText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    width: '100%',
+    justifyContent: 'center',
+  },
+  preferenceButton: {
+    backgroundColor: 'white',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: 'rgb(200, 0, 30)',
+    marginRight: 10,
+  },
+  preferenceButtonText: {
+    color: 'rgb(200, 0, 30)',
+    fontWeight: 'bold',
+  },
+  preferenceButtonSelected: {
+    backgroundColor: 'rgb(200, 0, 30)',
+  },
+  preferenceButtonTextSelected: {
+    color: 'white',
   },
 });
 

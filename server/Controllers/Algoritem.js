@@ -1,11 +1,11 @@
 const axios = require('axios');
- const ShoppingCart = require('../Models/shoppingCartModel'); // הכתיבה של המודל
+//  const ShoppingCart = require('../Models/shoppingCartModel'); // הכתיבה של המודל
 //  const Branches = require('../Models/branchesModel'); // הכתיבה של המודל
 
 //{
 // לשלוח פה  את המיקום ואת הטווח לפונקציה שמחזירה את כל החנויות שבטווח הזה לתוך המשתנה stores
 async function getStoresInRange(location, range) {
-  const apiKey = 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw';
+  const apiKey = '';
       const url = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location}&radius=${range}&type=store&key=${apiKey}`;
     
       try {
