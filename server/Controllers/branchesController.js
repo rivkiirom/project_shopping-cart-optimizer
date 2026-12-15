@@ -50,7 +50,7 @@ const addShoppingCart = async (obj) => {
 };
 //פונקציה שמקבלת עיר ומחזירה את הקורדנאטיות של העיר
 async function getCoordinates(address) {
-    const apiKey = 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw';
+    const apiKey = '';
     const geocodingUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${apiKey}`;
 
     try {
@@ -70,7 +70,7 @@ async function getCoordinates(address) {
 }
 // פונקציה לחישוב מרחק בין שני נקודות על פי קורדינטות
 async function calculateDistance(location1, location2) {
-    const apiKey = 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw'; // מפתח ה- API של גוגל
+    const apiKey = ''; // מפתח ה- API של גוגל
     const url = `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${location1.lat},${location1.lng}&destinations=${location2.lat},${location2.lng}&key=${apiKey}`;
 
     try {
