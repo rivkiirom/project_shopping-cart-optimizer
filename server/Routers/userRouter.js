@@ -4,31 +4,46 @@ const userControllers = require('../Controllers/userController');
 const router = express.Router();
 
 router.route('/').get(async(req, res) => {
-   const result = await userControllers.getAllUsers();
-   res.json(result);
+   try {
+   const result = await userControllers.getAllUsers();   
+           res.json(result);
+       } catch (err) {
+           res.status(500).json({ error: err.message });
 });
 
 router.route('/:id').get(async(req, res) => {
+   try {
     const result = await userControllers.getUserById(req.params.id);
-    res.json(result);
-});
+           res.json(result);
+       } catch (err) {
+           res.status(500).json({ error: err.message });
+      });
 
 router.route('/').post(async(req, res) => {
+   try {
     const obj = req.body;
     const result = await userControllers.addUser(obj);
-    console.log(result)
-    res.json(result);
-});
+           res.json(result);
+       } catch (err) {
+           res.status(500).json({ error: err.message });
+      });
 
 router.route('/:id').put(async(req, res) => {
+   try {
     const obj = req.body;
     const result = await userControllers.updateUser(obj, req.params.id);
     res.json(result);
+       } catch (err) {
+           res.status(500).json({ error: err.message });
 });
 
-router.route('/:id').delete((req, res) => {
-    const result = userControllers.deleteUser(req.params.id);
-    res.json(result);
-})
+router.route('/:id').delete(async (req, res) => {
+   try {
+      const result = await userControllers.deleteUser(req.params.id);
+      res.json(result);
+      } catch (err) {
+       res.status(500).json({ error: err.message });
+      }
+ });
 
 module.exports = router;
