@@ -57,7 +57,7 @@
 const PORT = 8080;
 
 const googleMapsClient = require('@google/maps').createClient({
-  key: 'AIzaSyCJ1LaadHpBJNczWU3ChNBpzSLOSmaVB9M'
+  key: ''
 });
 
 const origin = ' תל-אביב,ישראל';
@@ -87,7 +87,7 @@ googleMapsClient.distanceMatrix({
 // });
 // console.log('err');
 //   const googleMapsClient = require('@google/maps').createClient({
-//     key: 'AIzaSyBLLAGwPQ-ENBoZfXKlMhSoMrQMbydWQ0U',
+//     key: '',
 //     Promise: Promise
 //   });
   
