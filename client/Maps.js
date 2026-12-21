@@ -24,7 +24,7 @@
 
 //   const { isLoaded } = useJsApiLoader({
 //     id: 'google-map-script',
-//     googleMapsApiKey: "AIzaSyCJ1LaadHpBJNczWU3ChNBpzSLOSmaVB9M"
+//     googleMapsApiKey: ""
 //   });
 
 //   const [map, setMap] = React.useState(null)
