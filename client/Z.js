@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, View, Text, FlatList } from 'react-native';
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
+import { GOOGLE_MAPS_KEY } from './secrets';
 
 const containerStyle = {
   width: '100%',
@@ -15,7 +16,7 @@ const center = {
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
-    googleMapsApiKey: '',
+    googleMapsApiKey: 'GOOGLE_MAPS_KEY',
   });
 
   const onMapLoad = (map) => {
