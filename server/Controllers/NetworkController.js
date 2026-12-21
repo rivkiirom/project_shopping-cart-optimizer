@@ -1,28 +1,4 @@
-const Network = require('../models/NetworkModel');
-// const getAllNetwork = async () => {
-//   try {
-//     const network = await Network.find();
-//     return network
-//   }
-//   catch(err) {
-//     return err
-//   }
-// };
-// function findObjectByKeyword(data, keyword) {
-//   console.log(data);
-//   for (let i = 0; i < data.length; i++) {
-//     for (let key in data[i]) {
-//       if (data[i][key].toString().NameNetwork().includes(keyword.NameNetwork())) {
-//         return data[i];
-//       }
-//     }
-//   }
-//   return null;
-// }
-// const find =()=>{
-// const obj = findObjectByKeyword(getAllNetwork(), 'אלפיים');
-// return obj;
-// }
+const Network = require('../Models/NetworkModel');
 const request = require('request');
 const cheerio = require('cheerio');
 //פונקציה שמקבלת קישור ותאריך ובודקת אם התאריך עבר כבר
