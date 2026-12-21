@@ -1,6 +1,6 @@
 const axios = require('axios');
-const ShoppingCart = require('../models/ShoppingCartUserModel');
-const Branches = require('../models/BranchesModel');
+const ShoppingCart = require('../Models/ShoppingCartUserModel');
+const Branches = require('../Models/BranchesModel');
 let productMinList = [];//מערך מקומות במטריצה שבו המוצר הכי זול
 let IndexList = [];//מערך של אינדקסים של החניות בקניה הראשונה
 let Matrix = [];//מטריצה שכל עמודה זו חנות וכל שורה זה מוצר
