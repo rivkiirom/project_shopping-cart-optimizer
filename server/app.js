@@ -1,5 +1,5 @@
 const express = require('express');
-const connectDB = require('./config/db');
+const connectDB = require('./Config/db');
 const userRouter = require('./Routers/userRouter');
 const networkRouter = require('./Routers/NetworkRouter');
 const shop1Router = require('./Routers/shop1Router');
