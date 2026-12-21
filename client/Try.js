@@ -16,7 +16,7 @@
 //   const { isLoaded } = useJsApiLoader({
 //     id: 'google-map-script',
     
-//     googleMapsApiKey: 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw',
+//     googleMapsApiKey: '',
 //   });
 
 //   useEffect(() => {
@@ -156,7 +156,7 @@ const Try = (navigation) => {
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
     
-    googleMapsApiKey: 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw',
+    googleMapsApiKey: '',
   });
 
   useEffect(() => {
@@ -212,7 +212,7 @@ const Try = (navigation) => {
       <Button title="search" onPress={search} />
       <Text>הכנס עיר:</Text>
       <GooglePlacesAutocomplete
-        apiKey="AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw"
+        apiKey=""
         autocompletionRequest={{
           componentRestrictions: { country: 'il' },
         }}
@@ -291,7 +291,7 @@ export default Try;
 //   const [map, setMap] = useState(null);
 //   const { isLoaded } = useJsApiLoader({
 //     id: 'google-map-script',
-//     googleMapsApiKey: 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw',
+//     googleMapsApiKey: '',
 //   });
 
 //   useEffect(() => {
@@ -347,7 +347,7 @@ export default Try;
 //       <Button title="search" onPress={search} />
 //       <Text>הכנס עיר:</Text>
 //       <GooglePlacesAutocomplete
-//         apiKey="AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw"
+//         apiKey=""
 //         autocompletionRequest={{
 //           componentRestrictions: { country: 'il' },
 //         }}
