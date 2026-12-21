@@ -31,8 +31,6 @@ const getShop1 = (url) => {
         }
       });
 
-      // console.log('data',data);
-
       // Insert data to MongoDB
       shop1.create(data)
         .then(result => {
@@ -44,30 +42,6 @@ const getShop1 = (url) => {
     }
   });
 };
-//פונקציה להורדת קובץ
-// const aa = ()=>{
-//     //נתיב החסד	
-//       const fileUrl = 'http://141.226.222.202/prices/Price7290058160839-004-202305171003.gz';
-
-//       request.get(fileUrl, (err, res, body) => {
-//         if (err) {
-//           console.error(err);
-//           return;
-//         }
-
-//         // Set the file path and name
-//         const filePath = './Downloads/file5.xml';
-
-//         // Save the file to disk
-//         fs.writeFile(filePath, body, (err) => {
-//           if (err) {
-//             console.error(err);
-//             return;
-//           }
-//           console.log(`File saved to ${filePath}`);
-//         });
-//       });
-// };
 const zlib = require('zlib');
 const fs = require('fs');
 const xml2js = require('xml2js');
@@ -103,7 +77,7 @@ const aa = () => {
   });
 };
 aa()
-const Branches = require('../models/BranchesModel');
+const Branches = require('../Models/BranchesModel');
 
 const bb = () => {
   
