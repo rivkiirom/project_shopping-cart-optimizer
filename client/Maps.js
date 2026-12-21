@@ -70,7 +70,7 @@
 //       <Button title="search" onPress={search} />
 //       <Text>הכנס עיר:</Text>
 //       <GooglePlacesAutocomplete
-//         apiKey="AIzaSyCJ1LaadHpBJNczWU3ChNBpzSLOSmaVB9M"
+//         apiKey=""
 //         selectProps={{
 //           value,
 //           onChange: setValue,
@@ -90,7 +90,7 @@
 //         </GoogleMap>
 //       ) : (
 //         <GooglePlacesAutocomplete
-//           apiKey="AIzaSyCJ1LaadHpBJNczWU3ChNBpzSLOSmaVB9M"
+//           apiKey=""
 //           selectProps={{
 //             value,
 //             onChange: setValue,
