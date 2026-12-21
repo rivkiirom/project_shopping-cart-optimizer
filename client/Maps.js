@@ -155,7 +155,7 @@ function GoogleMaps() {
   
     const { isLoaded } = useJsApiLoader({
       id: 'google-map-script',
-      googleMapsApiKey: 'AIzaSyDbjc_gQ3Pk4GbyXvkgL1tFpBy_3xZPhNw',
+      googleMapsApiKey: '',
     });
     useEffect(() => {
       const initSensor = async () => {
