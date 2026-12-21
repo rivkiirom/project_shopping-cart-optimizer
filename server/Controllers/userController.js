@@ -1,38 +1,32 @@
-const User = require('../models/userModel');
+const User = require('../Models/userModel');
+const bcrypt = require('bcryptjs');
 
   const getAllUsers = async () => {
     try {
-      const uses = await User.find();
+      const uses = await User.find().select('-password');
       return uses
     }
-    catch(err) {
-      return err
-    }
+  catch(err) { throw err; }
   };
   
   const getUserById = ( id ) => {
     return User.findById(id);
   };
-   
   const addUser = async (obj) => {
-    try{
-      const us = new User(obj);
-      await (us.save())
-      return us;
-    }
-    catch(err){
-      return err;
-    }
+         const hashed = await bcrypt.hash(obj.password, 10);
+         const us = new User({ ...obj, password: hashed });
+         await us.save();
+         const { password, ...safe } = us.toObject();
+         return safe;
   };
-  
   const updateUser = async (obj) => {
-    console.log("obj", obj)
     try{
       await User.findByIdAndUpdate(obj._id.toJSON('new ObjectId'), obj);
       return "Updated!"
     }
     catch(err){
-      return err;
+    throw err
+;
     }
   };
   
