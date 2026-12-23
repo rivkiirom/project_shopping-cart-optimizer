@@ -24,6 +24,3 @@ compares the total cart price per branch, and combines it with distance using Go
     npm install
     cp secrets.example.js secrets.js   # add your Google Maps API key (billing enabled)
     npm start
-
-## Screenshots
-(add screenshots here)
